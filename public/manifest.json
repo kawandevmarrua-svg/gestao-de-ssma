@@ -1,0 +1,21 @@
+{
+  "name": "Gestão SSMA MA50",
+  "short_name": "SSMA MA50",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#EBF5FB",
+  "theme_color": "#3498DB",
+  "description": "Aplicativo de Gestão de Saúde, Segurança e Meio Ambiente.",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

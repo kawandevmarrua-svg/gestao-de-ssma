@@ -1,0 +1,17 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permite que qualquer pessoa leia a lista de plantas (necessário para a tela de login)
+    match /plants/{plantId} {
+      allow read: if true;
+      allow write: if request.auth != null; // Apenas usuários autenticados podem escrever
+    }
+
+    // Exige autenticação para todas as outras coleções
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

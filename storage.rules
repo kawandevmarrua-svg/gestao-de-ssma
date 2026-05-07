@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Regra geral: Apenas usuários autenticados podem interagir com o Storage.
+    // As regras mais específicas abaixo terão prioridade.
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Permite que usuários autenticados leiam e escrevam fotos de funcionários.
+    match /employee-photos/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Permite que usuários autenticados leiam e escrevam anexos de planos de ação.
+    match /action-plan-attachments/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Permite que usuários autenticados leiam e escrevam anexos de registros comportamentais.
+    match /behavioral-attachments/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Permite que usuários autenticados leiam e escrevam anexos de documentos.
+    match /document-attachments/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // Permite que usuários autenticados leiam e escrevam anexos de inspeções.
+    match /inspection-attachments/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Permite que usuários autenticados leiam e escrevam anexos de treinamentos.
+    match /training-attachments/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
